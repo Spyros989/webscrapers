@@ -106,6 +106,7 @@ engine = create_engine(
 )
 with engine.begin() as conn:
     conn.execute(text("CALL refresh_prd_fb_events()"))
+    conn.execute(text("CALL refresh_telegram_cities()"))
 
 print("Procedure call completed successfully.")
 

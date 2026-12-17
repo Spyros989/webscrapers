@@ -12,7 +12,6 @@ from dotenv import load_dotenv
 import subprocess
 import re
 # =========================================================
-
 # CONFIG
 # =========================================================
 
@@ -62,7 +61,8 @@ inner join dim_venues_fb_events_contents dvfec
 on dvfec.event_url = dvfe.event_url
 and dvfec.venue_id = dvfe.venue_id
 where  status ='ok'
-and  cast(dvfec.event_date as date) =date(now())
+and  cast(dvfec.event_date as date) >=date(now())
+and cast(dvfec.event_date as date) <=date(now())+7
 group by dvfec.venue_id,dvfec.event_url""")
 
 with engine.connect() as conn:
@@ -71,9 +71,6 @@ with engine.connect() as conn:
 print(f"Loaded {len(df)} urls from Postgres")
 
 
-# =========================================================
-# CHROME SETUP
-# =========================================================
 # =========================================================
 # CHROME SETUP
 # =========================================================
