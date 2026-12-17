@@ -89,7 +89,7 @@ minutes = int((total % 3600) // 60)
 seconds = int(total % 60)
 
 print("\n" + "=" * 80)
-print("MELODKA PIPELINE COMPLETE")
+print("FLEDA PIPELINE COMPLETE")
 print(
     "Finished:",
     datetime.now().strftime("%Y-%m-%d %H:%M:%S")
