@@ -88,7 +88,7 @@ with sync_playwright() as p:
   page = browser.new_page()
 
   for idx, url in enumerate(event_urls, start=1):
-    print(f"Checking ({idx}/{counts}): {url}")
+    print(f"Checking ({idx}/{counts})")
 
     fb_link = None
     event_title = None
@@ -139,11 +139,6 @@ with sync_playwright() as p:
         if len(p_tags) >= 2:
           raw_price = p_tags[1].get_text(strip=True)
           event_price = raw_price.replace("CENA:", "").strip()
-
-      print(
-          f"  -> {event_date} | {event_time} | {event_title} | {event_price} |"
-          f" {fb_link}"
-      )
 
     except Exception as e:
       print(f"ERROR processing {url}: {e}")
