@@ -75,7 +75,7 @@ with sync_playwright() as p:
         for idx, row in df.iterrows():
             event_url = row["web_link"]
 
-            print(f"Checking: {idx + 1}/{counts} - {event_url}")
+            print(f"Checking: {idx + 1}/{counts}")
 
             fb_link = None
             title = None
@@ -105,10 +105,10 @@ with sync_playwright() as p:
 
                 if fb_button and fb_button.get("href"):
                     socials = fb_button["href"]
-                    print(socials)
+#                    print(socials)
                 else:
                     socials = None
-                    print("No Facebook link found.")
+#                    print("No Facebook link found.")
 
                 # -------------------------
                 # TAGS
@@ -120,7 +120,7 @@ with sync_playwright() as p:
                         if tags:
                             tags_text = [tag.get_text(" ", strip=True) for tag in tags]
                             tags = ", ".join(tags_text)
-                            print(f"Tags found: {tags}")
+ #                           print(f"Tags found: {tags}")
                             break
                 # -------------------------
                 # TICKETS AND PRICES
@@ -130,16 +130,16 @@ with sync_playwright() as p:
                 if info:
                     p = info.find_all("p")
                     raw_price = [p.get_text(" ", strip=True) for p in p]
-                    print(raw_price)
+ #                   print(raw_price)
                     price = next((item for item in raw_price if "czk" in item.lower()), None)
-                    print(price)
+ #                   print(price)
 
                 # -------------------------
                 # EVENT TITLE
                 # -------------------------
                 title = event_soup.title.get_text(strip=True) if event_soup.title else None
                 title = title.removesuffix(" | ROXY PRAGUE")
-                print(title)
+#                print(title)
 
                 # -------------------------
                 # EVENT TIME AND DATE
@@ -157,8 +157,8 @@ with sync_playwright() as p:
         # split at the first space from the left
                         _, event_date = date_part.split(" ", 1)
 
-                        print(f"Date found: {event_date}")  # Output: 16/02/2027
-                        print(f"Time found: {event_time}")  # Output: 17:30
+ #                       print(f"Date found: {event_date}")  # Output: 16/02/2027
+ #                       print(f"Time found: {event_time}")  # Output: 17:30
                         break
 
                 # -------------------------
@@ -176,7 +176,7 @@ with sync_playwright() as p:
                 print(f"ERROR processing {event_url}: {e}")
 
             # Small delay between event pages
-            time.sleep(1)
+            time.sleep(5)
 
     finally:
         browser.close()

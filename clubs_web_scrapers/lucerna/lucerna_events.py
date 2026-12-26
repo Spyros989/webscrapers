@@ -71,14 +71,14 @@ for url in urls:
         event_name = None
         event_date = None
         event_time = None
-    print(event_name)
-    print(event_date)
-    print(event_time)
+#    print(event_name)
+#    print(event_date)
+#    print(event_time)
 
     fb_link = None
     fb_link_raw = soup.select_one("a.button.full-width.ico-facebook").get("href") if soup.select_one("a.button.full-width.ico-facebook") else None
     fb_link = re.sub(r"(facebook\.com/events/)(?:.+/)?(\d+)/?.*",r"\1\2/",fb_link_raw,) if fb_link_raw else None
-    print(fb_link)
+#    print(fb_link)
 
     results.append({
         "event_name": event_name,
@@ -105,6 +105,7 @@ df['location']='Vodičkova 36, Prague, Czech Republic, 110 00'
 column_order = [
     "venue_id",
     "event_url",
+    "event_name",
     "date",
     "title",
     "location",

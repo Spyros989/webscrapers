@@ -7,6 +7,14 @@ from datetime import datetime
 import re
 from pathlib import Path
 
+def expand_short_url(short_url):
+    try:
+        # Send a HEAD request and follow all redirects to the final destination
+        response = requests.head(short_url, allow_redirects=True, timeout=5)
+        return response.url
+    except requests.exceptions.RequestException as e:
+        return f"Error resolving URL: {e}"
+
 # ----------------------------
 # PATH CONFIG
 # ----------------------------
@@ -21,20 +29,31 @@ OUTPUT_FILE = OUTPUT_DIR / "rockcafe_events.csv"
 # CONFIGURATION
 # =========================
 timestamp = datetime.now().strftime("%Y-%m-%d")
-base_url = "https://rockcafe.cz/en/hudba/"
+base_url = "https://rockcafe.cz/en/"
+target_url = base_url +"hudba/"
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    )
+}
 # =========================
 # 1. GET EVENT URLS
 # =========================
 print("Fetching event list...")
 event_urls = []
 
-response = requests.get(base_url, timeout=30)
-response.encoding = "utf-8"
-response.raise_for_status()
+session = requests.Session()
+session.headers.update(HEADERS)
 
-soup = BeautifulSoup(response.text, "lxml")
-articles = [article.get("href") for article in soup.find_all("a", class_="list-item")]  # Limit to the first 5 articles
+response_pages = session.get(target_url, timeout=30)
+response_pages.encoding = "utf-8"
+response_pages.raise_for_status()
+
+soup_pages = BeautifulSoup(response_pages.text, "lxml")
+
+articles = [article.get("href") for article in soup_pages.find_all("a", class_="list-item")]
+
 for article in articles:
     if article:
         event_urls.append(article)
@@ -55,7 +74,7 @@ with sync_playwright() as p:
     page = browser.new_page()
 
     for idx, url in enumerate(event_urls, start=1):
-        print(f"Checking ({idx}/{counts}): {url}")
+        print(f"Checking ({idx}/{counts})")
 
         fb_link = None
         event_title = None
@@ -70,7 +89,8 @@ with sync_playwright() as p:
             # 1. Facebook link (safe lookup)
             fb_tag = soup.find("a", class_="facebook-link")
             if fb_tag and fb_tag.get("href"):
-                fb_link = re.sub(r'(facebook\.com/events/)(?:.+/)?(\d+)/?.*', r'\1\2/', fb_tag["href"].strip())
+                fb_link = expand_short_url(fb_tag["href"].strip())
+                fb_link = re.sub(r'(facebook\.com/events/)(?:.+/)?(\d+)/?.*', r'\1\2/', fb_link)
 
             # 2. Title, Date, Time, Price
             right_div = soup.find("div", class_="right")
@@ -107,7 +127,7 @@ with sync_playwright() as p:
             "snapshot_date": timestamp
         })
 
-        time.sleep(1)
+        time.sleep(8)
 
     browser.close()
 
@@ -136,6 +156,7 @@ column_order = [
 ]
 # Reorder the DataFrame columns
 df = df[column_order]
+df = df.dropna(subset=['event_url'])
 # Export to CSV
 df.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
 print(f"\nSaved {len(df)} events to {OUTPUT_FILE}")

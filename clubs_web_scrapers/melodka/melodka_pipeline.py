@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "melodka_events.py",
-    "melodka_events_inject.py"
+    "melodka_events_inject_logs.py"
 ]
 
 

@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "podlampou_events.py",
-    "podlampou_events_inject.py"
+    "podlampou_events_inject_logs.py"
 ]
 
 

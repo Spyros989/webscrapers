@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "roxy_events.py",
-    "roxy_events_inject.py"
+    "roxy_events_inject_logs.py"
 ]
 
 

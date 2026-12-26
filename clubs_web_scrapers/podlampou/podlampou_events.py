@@ -6,6 +6,19 @@ import time
 from urllib.parse import urljoin
 from datetime import datetime
 from pathlib import Path
+from dotenv import load_dotenv
+
+HOME = Path.home()
+env_path = (
+	HOME
+	/"webscrapers"
+	/"bands_fb_scrapers"
+	/"ma_bands_fb_scrapers"
+	/".env"
+)
+load_dotenv(dotenv_path=env_path)
+
+
 # ----------------------------
 # PATH CONFIG
 # ----------------------------
@@ -22,13 +35,26 @@ OUTPUT_FILE = OUTPUT_DIR / "podlampou_events.csv"
 timestamp = datetime.now().strftime("%Y-%m-%d")
 base_url = "https://podlampou.cz/events/"
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    )
+}
+
 # =========================
-# GET EVENT URLS
+# 1. COLLECT EVENT URLS
 # =========================
+session = requests.Session()
+session.headers.update(HEADERS)
+
+response_pages = session.get(base_url, timeout=30)
+response_pages.encoding = "utf-8"
+response_pages.raise_for_status()
+
 
 print("Fetching event list...")
 
-response = requests.get(base_url, timeout=30)
+response = session.get(base_url, timeout=30)
 response.encoding = "utf-8"
 response.raise_for_status()
 
@@ -155,6 +181,7 @@ with sync_playwright() as p:
                 # -------------------------
                 df.at[idx, "event_url"] = fb_link
                 df.at[idx, "title"] = title
+                df.at[idx, "event_name"] = title
                 df.at[idx, "event_date"] = event_date
                 df.at[idx, "event_time"] = start_time
                 df.at[idx, "price"] = price
@@ -170,7 +197,7 @@ with sync_playwright() as p:
                 print(f"ERROR processing {event_url}: {e}")
 
             # Small delay between event pages
-            time.sleep(1)
+            time.sleep(5)
 
     finally:
         browser.close()
@@ -198,6 +225,7 @@ column_order = [
     "venue_id",
     "event_url",
     "date",
+    "event_name",
     "title",
     "location",
     "status",

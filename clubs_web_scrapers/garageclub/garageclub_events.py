@@ -55,7 +55,7 @@ for product in product_containers:
         # Splits '16.4.2027 — 19:30' by the dash
             date, time = [part.strip() for part in date_time.split("—")]
         # Clean up the price (e.g., removing 'od ' and ',- Kč' to get just numbers if needed)
-            clean_price = price.replace("od", "").replace(",- Kč", "").strip()
+            clean_price = price.replace("od", "").replace(",-", "").strip()
         # Display the broken down variables
 
     event_urls.append({

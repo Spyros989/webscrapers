@@ -15,7 +15,7 @@ timestamp = pd.Timestamp.now()
 
 csv_path = (
     "/home/deploy/data/scrapers/cz_clubs_web_events/"
-    "rockcafe/rockcafe_events.csv"
+    "lucerna/lucerna_events.csv"
 )
 
 df_events = pd.read_csv(csv_path, encoding="utf-8-sig")
@@ -38,7 +38,7 @@ engine = create_engine(
 )
 
 query = text("""
-    SELECT event_url from dim_venues_fb_events_contents WHERE venue_id=78;""")
+    SELECT event_url from dim_venues_fb_events_contents WHERE venue_id=99;""")
 
 with engine.connect() as conn:
     df_urls = pd.read_sql(query, conn)

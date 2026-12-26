@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "rockcafe_events.py",
-    "rockcafe_events_inject.py"
+    "rockcafe_events_inject_logs.py"
 ]
 
 

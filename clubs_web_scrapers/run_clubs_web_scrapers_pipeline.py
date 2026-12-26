@@ -13,7 +13,9 @@ scripts = [
 ,"klub007/klub007_pipeline.py"
 ,"roxy/roxy_pipeline.py"
 ,"fleda/fleda_pipeline.py"
-,"podlampou/podlampou_pipeline.py"]
+,"podlampou/podlampou_pipeline.py"
+,"lucerna/lucerna_pipeline.py"
+,"rockcafe/rockcafe_pipeline.py"]
 
 for script in scripts:
 	result = subprocess.run(

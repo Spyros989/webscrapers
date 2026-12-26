@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "klub007_events.py",
-    "klub007_events_inject.py"
+    "klub007_events_inject_logs.py"
 ]
 
 

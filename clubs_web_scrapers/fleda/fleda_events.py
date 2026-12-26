@@ -66,7 +66,7 @@ with sync_playwright() as p:
     page = browser.new_page()
 
     for idx, url in enumerate(event_urls, start=1):
-        print(f"Checking ({idx}/{counts}): {url}")
+        print(f"Checking ({idx}/{counts})")
 
         fb_link = None
         event_title = None

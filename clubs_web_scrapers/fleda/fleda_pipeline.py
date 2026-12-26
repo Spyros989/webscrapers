@@ -27,7 +27,7 @@ load_dotenv(dotenv_path=env_path)
 # =========================================================
 scripts = [
     "fleda_events.py",
-    "fleda_events_inject.py"
+    "fleda_events_inject_logs.py"
 ]
 
 
